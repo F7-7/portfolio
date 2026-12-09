@@ -22,10 +22,14 @@
     ["ip-options", "COS 372", "IP options: Record Route and Timestamp", "خيارات IP: Record Route و Timestamp"],
   ];
 
+  // the first time the list rises in row by row as it scrolls into view; a language switch only swaps the text
+  let labsFirst = true;
   function renderLabs(lang) {
     const base = lang === "ar" ? "https://f7-7.github.io/ar/guides/" : "https://f7-7.github.io/guides/";
+    const cls = labsFirst ? "reveal" : "reveal in";
+    labsFirst = false;
     document.getElementById("labList").innerHTML = LABS.map(([slug, course, en, ar], i) =>
-      `<li class="reveal in"><a href="${base}${slug}/" target="_blank" rel="noopener">
+      `<li class="${cls}"><a href="${base}${slug}/" target="_blank" rel="noopener">
         <span class="n">${String(i + 1).padStart(2, "0")}</span>
         <span class="t">${lang === "ar" ? ar : en}</span>
         <span class="c">${course}</span></a></li>`).join("");
@@ -49,7 +53,7 @@
   setLang(saved === "ar" ? "ar" : "en");
 
   /* ---------- stagger siblings that reveal together (70ms apart, max 5 steps) ---------- */
-  document.querySelectorAll(".reveal").forEach(el => {
+  document.querySelectorAll(".reveal:not(.lab-list li)").forEach(el => {
     let i = 0, prev = el.previousElementSibling;
     while (prev && prev.classList.contains("reveal") && prev.tagName === el.tagName && i < 5) { i++; prev = prev.previousElementSibling; }
     if (i) el.style.setProperty("--d", (i * 0.07).toFixed(2) + "s");
@@ -157,15 +161,74 @@
 
   /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    let k = 0;   // lab rows that enter together rise one after another: 40ms apart, at most 320ms
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      if (e.target.parentElement.id === "labList") e.target.style.setProperty("--d", Math.min(k++ * 0.04, 0.32).toFixed(2) + "s");
+      e.target.classList.add("in"); io.unobserve(e.target);
+    });
   }, { rootMargin: "0px 0px 0px 0px", threshold: 0.01 });
   document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+
+  /* iOS Safari only shows :active (the press feedback) when the page listens for touches */
+  addEventListener("touchstart", () => {}, { passive: true });
+
+  /* ---------- copy email ---------- */
+  const copyBtn = document.getElementById("copyEmail");
+  const copyStatus = document.getElementById("copyStatus");
+  let copyTimer;
+  const copyText = async text => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    const ta = Object.assign(document.createElement("textarea"), { value: text });
+    ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
+    document.body.append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove(); return ok;
+  };
+  copyBtn.addEventListener("click", async () => {
+    const email = copyBtn.dataset.email;
+    if (!(await copyText(email))) { location.href = "mailto:" + email; return; }
+    copyBtn.classList.add("done");
+    copyStatus.textContent = root.lang === "ar" ? "تم نسخ الإيميل" : "Email copied";
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyBtn.classList.remove("done"); copyStatus.textContent = ""; }, 1800);
+  });
+
+  /* ---------- top nav: mark the section being read (desktop; phones show only "Contact") ---------- */
+  const nav = document.querySelector(".nav");
+  const mark = nav.querySelector(".nav-mark");
+  const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+  const navSecs = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+  let navActive;
+  const updateNav = force => {
+    if (innerWidth <= 680) return;
+    const line = innerHeight * 0.45;
+    let idx = -1;
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) idx = navLinks.length - 1;   // page bottom = Contact
+    else navSecs.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= line && r.bottom > line) idx = i; });
+    if (idx === navActive && !force) return;
+    navActive = idx;
+    navLinks.forEach((a, i) => i === idx ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"));
+    if (idx < 0) { mark.classList.remove("on"); return; }
+    const a = navLinks[idx], label = a.querySelector(`[data-l="${root.lang}"]`) || a;
+    const n = nav.getBoundingClientRect(), r = label.getBoundingClientRect();
+    const wasOn = mark.classList.contains("on");
+    if (!wasOn) mark.style.transition = "opacity 200ms ease";   // first appearance: fade in place, don't slide from the edge
+    mark.style.transform = `translateX(${(r.left - n.left).toFixed(1)}px) scaleX(${r.width.toFixed(1)})`;
+    if (!wasOn) { mark.getBoundingClientRect(); mark.style.transition = ""; }
+    mark.classList.add("on");
+  };
+  onScroll.push(() => updateNav());
+  addEventListener("resize", () => updateNav(true));
+  new MutationObserver(() => updateNav(true)).observe(root, { attributes: true, attributeFilter: ["lang"] });
+  document.fonts && document.fonts.ready.then(() => updateNav(true));
+  updateNav(true);
 
   /* Once the first screen has loaded, fetch the remaining screenshots in the background,
      so they are already there when the visitor scrolls to them (no blank frame that pops in late). */
   addEventListener("load", () => {
     const go = () => document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = "eager"; });
-    (window.requestIdleCallback || setTimeout)(go, 600);
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 600);
   });
 
 })();

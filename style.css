@@ -309,3 +309,35 @@ html[lang=ar] .stage .big{font-size:clamp(52px,10vw,148px)}
 /* ---------- Ocean theme: big titles in a navy-to-blue gradient ---------- */
 .big{background:linear-gradient(100deg,var(--ink) 30%,var(--accent) 70%,#00b3c7);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (forced-colors:active){.big{background:none;color:CanvasText}}
+
+/* ---------- press feedback: a tap on a card, a lab screenshot or a lab row answers at once ----------
+   `scale` is its own property, so it adds to the scroll animations' `transform` instead of fighting them */
+.card .frame,.col a{transition:scale 160ms var(--ease)}
+.card:active .frame,.col a:active{scale:.98}
+.lab-list li a{transition:background-color 160ms ease}
+.lab-list li a:active{background:var(--paper)}
+.lab-list li a:active .t{color:var(--accent)}
+
+/* ---------- copy email: the label swaps to "Copied ✓" without the button changing size ---------- */
+button.btn{font-family:inherit;color:var(--ink);cursor:pointer}
+.copy-in{display:grid}
+.copy-in>span{grid-area:1/1;transition:opacity 200ms ease,filter 200ms ease}
+.copy-b{opacity:0;filter:blur(2px)}
+.btn.copy.done{color:var(--accent);border-color:var(--accent)}
+.btn.copy.done .copy-a{opacity:0;filter:blur(2px)}
+.btn.copy.done .copy-b{opacity:1;filter:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .card:active .frame,.col a:active{scale:none}
+  .copy-in>span{transition:none;filter:none}
+}
+
+/* ---------- top nav: a line under the section you are reading, sliding between sections ----------
+   one 1px-wide bar moved and stretched with transform only (no layout work while it moves) */
+.nav{position:relative}
+.nav a[aria-current]{opacity:1}
+.nav-mark{position:absolute;left:0;bottom:4px;width:1px;height:2px;border-radius:2px;background:var(--accent);transform-origin:0 50%;opacity:0;pointer-events:none;transition:transform 250ms var(--ease),opacity 200ms ease}
+.nav-mark.on{opacity:1}
+@media (max-width:680px){ .nav-mark{display:none} }
+@media (prefers-reduced-motion:reduce){ .nav-mark{transition:opacity 200ms ease} }

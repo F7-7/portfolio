@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2316181d%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2228%22 fill=%22white%22 text-anchor=%22middle%22%3EFA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -24,6 +24,7 @@
     <a href="#work"><span data-l="en">Work</span><span data-l="ar">الأعمال</span></a>
     <a href="#labs"><span data-l="en">Labs</span><span data-l="ar">اللابات</span></a>
     <a href="#contact"><span data-l="en">Contact</span><span data-l="ar">تواصل</span></a>
+    <i class="nav-mark" aria-hidden="true"></i>
   </nav>
   <button class="lang" id="lang" type="button" aria-label="Switch language"><span data-l="en">العربية</span><span data-l="ar">English</span></button>
 </header>
@@ -197,11 +198,11 @@
         <p><span data-l="en">Helped plan and supervise student and community events, including Saudi National Day and Founding Day events, and helped organize blood donation campaigns and visits to cancer patients.</span><span data-l="ar">ساعدت في تخطيط فعاليات طلابية ومجتمعية والإشراف عليها، منها فعاليات اليوم الوطني ويوم التأسيس، وساعدت في تنظيم حملات التبرع بالدم وزيارات مرضى السرطان.</span></p>
       </div>
 
-      <div class="skills reveal">
-        <div><h3><span data-l="en">Networking</span><span data-l="ar">الشبكات</span></h3><p>TCP/IP, FTP, SMTP/POP3, DNS, DHCP, ARP/ICMP, VLANs (802.1Q), OSPF, packet analysis</p></div>
-        <div><h3><span data-l="en">Tools</span><span data-l="ar">الأدوات</span></h3><p>Wireshark, Cisco IOS, GNS3, VMware Workstation, Windows Server</p></div>
-        <div><h3><span data-l="en">Web &amp; programming</span><span data-l="ar">الويب والبرمجة</span></h3><p>HTML, CSS, JavaScript, Python (basic), SQL (basic), Git, Netlify, GitHub Pages</p></div>
-        <div><h3><span data-l="en">Languages</span><span data-l="ar">اللغات</span></h3><p><span data-l="en">Arabic (native) · English (intermediate)</span><span data-l="ar">العربية (اللغة الأم) · الإنجليزية (متوسط)</span></p></div>
+      <div class="skills">
+        <div class="reveal"><h3><span data-l="en">Networking</span><span data-l="ar">الشبكات</span></h3><p>TCP/IP, FTP, SMTP/POP3, DNS, DHCP, ARP/ICMP, VLANs (802.1Q), OSPF, packet analysis</p></div>
+        <div class="reveal"><h3><span data-l="en">Tools</span><span data-l="ar">الأدوات</span></h3><p>Wireshark, Cisco IOS, GNS3, VMware Workstation, Windows Server</p></div>
+        <div class="reveal"><h3><span data-l="en">Web &amp; programming</span><span data-l="ar">الويب والبرمجة</span></h3><p>HTML, CSS, JavaScript, Python (basic), SQL (basic), Git, Netlify, GitHub Pages</p></div>
+        <div class="reveal"><h3><span data-l="en">Languages</span><span data-l="ar">اللغات</span></h3><p><span data-l="en">Arabic (native) · English (intermediate)</span><span data-l="ar">العربية (اللغة الأم) · الإنجليزية (متوسط)</span></p></div>
       </div>
     </section>
 
@@ -211,6 +212,8 @@
 
       <div class="contact">
         <a class="btn primary" href="mailto:fahad7v6@gmail.com">fahad7v6@gmail.com</a>
+        <button class="btn copy" id="copyEmail" type="button" data-email="fahad7v6@gmail.com"><span class="copy-in"><span class="copy-a"><span data-l="en">Copy email</span><span data-l="ar">نسخ الإيميل</span></span><span class="copy-b" aria-hidden="true"><span data-l="en">Copied ✓</span><span data-l="ar">تم النسخ ✓</span></span></span></button>
+        <span class="sr" id="copyStatus" aria-live="polite"></span>
         <a class="btn" href="https://wa.me/966502682365" target="_blank" rel="noopener"><span data-l="en">WhatsApp</span><span data-l="ar">واتساب</span> ↗</a>
         <a class="btn" href="https://www.linkedin.com/in/fahadawad" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn" href="https://github.com/F7-7" target="_blank" rel="noopener">GitHub ↗</a>
@@ -225,6 +228,6 @@
   </div>
 </main>
 
-<script src="main.js?v=3" defer></script>
+<script src="main.js?v=4" defer></script>
 </body>
 </html>
