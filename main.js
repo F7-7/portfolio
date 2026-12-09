@@ -158,7 +158,14 @@
   /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  }, { rootMargin: "0px 0px 0px 0px", threshold: 0.01 });
   document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+
+  /* Once the first screen has loaded, fetch the remaining screenshots in the background,
+     so they are already there when the visitor scrolls to them (no blank frame that pops in late). */
+  addEventListener("load", () => {
+    const go = () => document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = "eager"; });
+    (window.requestIdleCallback || setTimeout)(go, 600);
+  });
 
 })();
