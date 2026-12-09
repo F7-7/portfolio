@@ -235,9 +235,50 @@ html[lang=ar] .stage .big{font-size:clamp(52px,10vw,148px)}
 .col{display:grid;gap:14px;will-change:transform}
 .col a{display:block}
 @media (max-width:680px){
-  .stage{min-height:46svh}
-  .gallery{padding-block:60px}
+  .stage{min-height:36svh}
+  .gallery{padding-block:8px 0;margin-bottom:44px}
   .col:nth-child(3){grid-column:1 / -1;grid-template-columns:1fr 1fr}
+}
+
+/* ---------- scroll-driven motion (runs on the scrolling thread, no JS) ----------
+   Only where the browser supports it; elsewhere main.js handles desktop and phones stay still. */
+.progress{display:none}
+@supports (animation-timeline: view()){
+  /* big titles grow in as they enter the screen */
+  .stage-in{animation:stageIn linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  @keyframes stageIn{from{opacity:.1;transform:translateY(60px) scale(.86)}to{opacity:1;transform:none}}
+
+  /* lab columns drift against each other while the gallery crosses the screen */
+  .gallery{view-timeline:--gallery block}
+  .col{--amp:90px;animation:colDrift linear both;animation-timeline:--gallery;animation-range:cover}
+  .col:nth-child(2){animation-direction:reverse}
+  @keyframes colDrift{from{transform:translateY(calc(var(--amp) * -1))}to{transform:translateY(var(--amp))}}
+
+  /* each lab screenshot rises in once as it enters */
+  .col a{animation:shotIn linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  @keyframes shotIn{from{opacity:0;transform:translateY(28px) scale(.95)}to{opacity:1;transform:none}}
+
+  /* thin reading-progress line under the top bar */
+  .progress{display:block;position:fixed;inset:0 0 auto;height:2px;z-index:60;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);animation:grow linear both;animation-timeline:scroll(root)}
+  html[dir=rtl] .progress{transform-origin:100% 50%}
+  @keyframes grow{to{transform:scaleX(1)}}
+
+  /* touch screens: project screenshots settle from a slight zoom as they cross the screen
+     (desktop keeps its hover scroll on the same image, so this is touch-only) */
+  @media (hover:none){
+    .shot img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+    @keyframes settle{from{transform:scale(1.1)}to{transform:none}}
+  }
+
+  @media (max-width:680px){
+    /* phones: no column drift (the third row spans both columns, so drifting columns would touch it);
+       each screenshot still rises in as it enters */
+    .col{animation:none}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .stage-in,.col,.col a,.shot img{animation:none !important}
+  .progress{display:none !important}
 }
 
 /* ---------- version 1: one photo that travels from the hero to the About card ---------- */

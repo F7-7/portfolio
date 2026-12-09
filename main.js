@@ -66,13 +66,18 @@
     }   // phones: the screenshot stays still (auto-scrolling while you swipe was distracting)
   }
 
-  /* ---------- scroll-linked: titles and lab columns ---------- */
+  /* ---------- scroll-linked: titles and lab columns ----------
+     Browsers with CSS scroll-driven animations (Chrome, Edge, Safari 26+) do this in style.css,
+     on the scrolling thread, so it never lags behind the finger. This JS version is only a fallback
+     for older desktop browsers; on older phones the titles and columns simply stay still. */
   const clamp = v => Math.max(0, Math.min(1, v));
   const stages = [...document.querySelectorAll(".stage")];
   const gallery = document.querySelector(".gallery");
   const cols = [...document.querySelectorAll(".col")];
   const onScroll = [];
-  if (!reduce) {
+  const cssScroll = window.CSS && CSS.supports("animation-timeline: view()");
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!reduce && !cssScroll && finePointer) {
     onScroll.push(() => {
       stages.forEach(s => {
         const r = s.getBoundingClientRect();
