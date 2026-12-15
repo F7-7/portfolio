@@ -8,7 +8,7 @@
 <meta property="og:title" content="Fahad Awad · Portfolio">
 <meta property="og:description" content="Computer Science student at King Saud University, focusing on networking and cybersecurity.">
 <meta property="og:image" content="https://f7-7.github.io/portfolio/assets/photo.jpg">
-<meta name="theme-color" content="#f3f6fa">
+<meta name="theme-color" content="#0b1424">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,12 +16,13 @@
 <script>
 /* phones and iPads (an iPad with a trackpad reports a mouse, so it is recognised separately) */
 if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.maxTouchPoints > 1 && /Mac|iPad/.test(navigator.platform))) document.documentElement.classList.add("touch");
+/* "pin": the network and the project list hold the screen while you scroll. Not on phones, very short windows or with reduced motion. */
+if (matchMedia("(min-width: 981px) and (min-height: 600px) and (prefers-reduced-motion: no-preference), (min-width: 681px) and (min-height: 900px) and (prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("pin");
 </script>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
-<div class="progress" aria-hidden="true"></div>
 <header class="topbar">
   <a class="brand" href="#top">Fahad Awad</a>
   <nav class="nav">
@@ -37,10 +38,11 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
 
   <!-- HERO -->
   <section class="hero" aria-label="Intro">
-    <img class="hero-photo" src="assets/photo.webp?v=2" alt="Fahad Awad" width="800" height="800" fetchpriority="high">
+    <img class="hero-photo" src="assets/photo-cut.webp?v=1" alt="Fahad Awad" width="800" height="800" fetchpriority="high">
     <div class="hero-text">
       <h1 class="hero-name"><span>Fahad</span> <span>Awad</span></h1>
       <p class="hero-kicker"><span data-l="en">Computer Science · King Saud University</span><span data-l="ar">علوم الحاسب · جامعة الملك سعود</span></p>
+      <p class="coop"><span data-l="en">Seeking Co-op Training · June 2027</span><span data-l="ar">أبحث عن تدريب تعاوني · يونيو 2027</span></p>
       <div class="hero-cta">
         <a class="btn primary" href="#labs"><span data-l="en">See my labs</span><span data-l="ar">شاهد اللابات</span> <span class="arr" aria-hidden="true">↓</span></a>
         <a class="btn" href="assets/Fahad_Awad_CV.pdf" download><span data-l="en">Download CV</span><span data-l="ar">تحميل السيرة الذاتية</span></a>
@@ -53,7 +55,6 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
     <div class="subbar">
       <span><span data-l="en">Networking &amp; Cybersecurity</span><span data-l="ar">الشبكات والأمن السيبراني</span></span>
       <span class="subbar-links"><a href="https://www.linkedin.com/in/fahadawad" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:fahad7v6@gmail.com"><span data-l="en">Email</span><span data-l="ar">الإيميل</span></a></span>
-      <span class="scroll-hint"><span data-l="en">Scroll down</span><span data-l="ar">انزل للأسفل</span> ↓</span>
     </div>
 
     <!-- ABOUT -->
@@ -61,13 +62,13 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
       <p class="eyebrow reveal"><span data-l="en">About me</span><span data-l="ar">نبذة عني</span></p>
       <div class="about-grid">
         <div class="about-card">
-          <img src="assets/photo.webp?v=2" alt="Fahad Awad" width="800" height="800" loading="lazy">
+          <img src="assets/photo-cut.webp?v=1" alt="Fahad Awad" width="800" height="800" loading="lazy">
           <div class="about-card-foot" aria-hidden="true">
             <span><span data-l="en">Networking</span><span data-l="ar">الشبكات</span></span><span><span data-l="en">Cybersecurity</span><span data-l="ar">الأمن السيبراني</span></span><span><span data-l="en">AI</span><span data-l="ar">الذكاء الاصطناعي</span></span>
           </div>
         </div>
         <div class="about-body">
-          <p class="lead reveal">
+          <p class="lead words" id="lead">
             <span data-l="en">I'm a Computer Science student at King Saud University (expected 2028) focusing on networking and cybersecurity. In my networking courses I set up servers and networks in VMware and GNS3 and analyzed the traffic in Wireshark.</span>
             <span data-l="ar">طالب علوم حاسب في جامعة الملك سعود (التخرج المتوقع 2028)، أركّز على الشبكات والأمن السيبراني. في مقررات الشبكات جهّزت خوادم وشبكات على VMware و GNS3، وحللت حركة البيانات في Wireshark.</span>
           </p>
@@ -102,11 +103,21 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
     <section class="work wrap" id="work">
       <div class="stage"><div class="stage-in"><h2 class="big"><span data-l="en">Projects</span><span data-l="ar">المشاريع</span></h2></div></div>
 
-      <article class="feature reveal" id="conclusion">
-        <div>
+      <article class="feature" id="conclusion">
+       <div class="feature-pin reveal">
+        <div class="feature-copy">
           <h3><span data-l="en">Conclusion project: one complete network</span><span data-l="ar">مشروع الكونكلوجن: شبكة كاملة</span></h3>
           <p class="meta"><span data-l="en">Course project · COS 370 · Fall 2026</span><span data-l="ar">مشروع مقرر · COS 370 · خريف 2026</span></p>
-          <p class="desc"><span data-l="en">The networking labs joined into one working network in GNS3 and VMware. Four LANs are connected by four Cisco routers running OSPF, with five servers (DNS, web, mail, FTP and VoIP) and four Windows clients that use all of them.</span><span data-l="ar">لابات الشبكات مجموعة في شبكة واحدة شغّالة على GNS3 و VMware. أربع شبكات محلية تربطها أربعة راوترات Cisco تعمل بـ OSPF، مع خمسة خوادم (DNS والويب والبريد و FTP و VoIP) وأربعة أجهزة Windows تستخدمها كلها.</span></p>
+          <div class="steps-box">
+            <i class="rail" aria-hidden="true"><b></b></i>
+            <div class="steps">
+              <p class="step"><span data-l="en">The networking labs joined into one working network in GNS3 and VMware, built around four Cisco routers running OSPF.</span><span data-l="ar">لابات الشبكات مجموعة في شبكة واحدة شغّالة على GNS3 و VMware، أساسها أربعة راوترات Cisco تعمل بـ OSPF.</span></p>
+              <p class="step"><span data-l="en">The routers connect four LANs, with four Windows clients.</span><span data-l="ar">الراوترات تربط أربع شبكات محلية، وفيها أربعة أجهزة Windows.</span></p>
+              <p class="step"><span data-l="en">Five servers: DNS, web, mail, FTP and VoIP. The clients use all of them.</span><span data-l="ar">خمسة خوادم: DNS والويب والبريد و FTP و VoIP، والأجهزة تستخدمها كلها.</span></p>
+              <p class="step"><span data-l="en">Client 1 opens the website: R1 → R2 → web server.</span><span data-l="ar">الجهاز 1 يفتح الموقع: R1 ثم R2 ثم خادم الويب.</span></p>
+              <p class="step"><span data-l="en">The R1–R2 link goes down, and Client 1 still reaches Client 2 through R3.</span><span data-l="ar">تنقطع الوصلة بين R1 و R2، والجهاز 1 يوصل للجهاز 2 عبر R3.</span></p>
+            </div>
+          </div>
           <ul class="facts">
             <li><strong>52 / 52</strong><span data-l="en">ping tests passed</span><span data-l="ar">اختبار ping ناجح</span></li>
             <li><strong>40 / 40</strong><span data-l="en">DNS answers correct</span><span data-l="ar">إجابة DNS صحيحة</span></li>
@@ -115,13 +126,14 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
           </ul>
         </div>
         <div class="net" id="net">
-          <svg viewBox="0 0 560 560" role="img" aria-label="Network topology: four routers in a full mesh, each with a switch and a LAN. LAN 1: client 1 and DNS. LAN 2: client 2 and web. LAN 3: client 3 and mail. LAN 4: client 4, VoIP and FTP."><line id="l12" x1="280" y1="165" x2="395" y2="280"/><line x1="280" y1="165" x2="165" y2="280"/><line x1="280" y1="165" x2="280" y2="395"/><line x1="395" y1="280" x2="165" y2="280"/><line x1="395" y1="280" x2="280" y2="395"/><line x1="165" y1="280" x2="280" y2="395"/><line x1="280" y1="165" x2="280" y2="95"/><line x1="395" y1="280" x2="480" y2="280"/><line x1="165" y1="280" x2="80" y2="280"/><line x1="280" y1="395" x2="280" y2="462"/><line x1="280" y1="95" x2="190" y2="36"/><line x1="280" y1="95" x2="370" y2="36"/><line x1="480" y1="280" x2="506" y2="190"/><line x1="480" y1="280" x2="506" y2="370"/><line x1="80" y1="280" x2="54" y2="190"/><line x1="80" y1="280" x2="54" y2="370"/><line x1="280" y1="462" x2="110" y2="524"/><line x1="280" y1="462" x2="280" y2="524"/><line x1="280" y1="462" x2="450" y2="524"/><path class="flow" id="flow" pathLength="1" d=""/><g class="n" data-n="s1"><rect x="269" y="84" width="22" height="22" rx="5"/></g><g class="n" data-n="s2"><rect x="469" y="269" width="22" height="22" rx="5"/></g><g class="n" data-n="s3"><rect x="69" y="269" width="22" height="22" rx="5"/></g><g class="n" data-n="s4"><rect x="269" y="451" width="22" height="22" rx="5"/></g><g class="n" data-n="r1"><circle cx="280" cy="165" r="29"/><text x="280" y="165">R1</text></g><g class="n" data-n="r2"><circle cx="395" cy="280" r="29"/><text x="395" y="280">R2</text></g><g class="n" data-n="r3"><circle cx="165" cy="280" r="29"/><text x="165" y="280">R3</text></g><g class="n" data-n="r4"><circle cx="280" cy="395" r="29"/><text x="280" y="395">R4</text></g><g class="n" data-n="c1"><rect x="140" y="15" width="100" height="42" rx="12"/><text x="190" y="36">Client 1</text></g><g class="n srv" data-n="dns"><rect x="320" y="15" width="100" height="42" rx="12"/><text x="370" y="36">DNS</text></g><g class="n" data-n="c3"><rect x="4" y="169" width="100" height="42" rx="12"/><text x="54" y="190">Client 3</text></g><g class="n srv" data-n="mail"><rect x="4" y="349" width="100" height="42" rx="12"/><text x="54" y="370">Mail</text></g><g class="n" data-n="c2"><rect x="456" y="169" width="100" height="42" rx="12"/><text x="506" y="190">Client 2</text></g><g class="n srv" data-n="web"><rect x="456" y="349" width="100" height="42" rx="12"/><text x="506" y="370">Web</text></g><g class="n" data-n="c4"><rect x="60" y="503" width="100" height="42" rx="12"/><text x="110" y="524">Client 4</text></g><g class="n srv" data-n="voip"><rect x="230" y="503" width="100" height="42" rx="12"/><text x="280" y="524">VoIP</text></g><g class="n srv" data-n="ftp"><rect x="400" y="503" width="100" height="42" rx="12"/><text x="450" y="524">FTP</text></g></svg>
+          <svg viewBox="0 0 560 560" role="img" aria-label="Network topology: four routers in a full mesh, each with a switch and a LAN. LAN 1: client 1 and DNS. LAN 2: client 2 and web. LAN 3: client 3 and mail. LAN 4: client 4, VoIP and FTP."><line pathLength="1" data-g="mesh" id="l12" x1="280" y1="165" x2="395" y2="280"/><line pathLength="1" data-g="mesh" x1="280" y1="165" x2="165" y2="280"/><line pathLength="1" data-g="mesh" x1="280" y1="165" x2="280" y2="395"/><line pathLength="1" data-g="mesh" x1="395" y1="280" x2="165" y2="280"/><line pathLength="1" data-g="mesh" x1="395" y1="280" x2="280" y2="395"/><line pathLength="1" data-g="mesh" x1="165" y1="280" x2="280" y2="395"/><line pathLength="1" data-g="sw" x1="280" y1="165" x2="280" y2="95"/><line pathLength="1" data-g="sw" x1="395" y1="280" x2="480" y2="280"/><line pathLength="1" data-g="sw" x1="165" y1="280" x2="80" y2="280"/><line pathLength="1" data-g="sw" x1="280" y1="395" x2="280" y2="462"/><line pathLength="1" data-g="cli" x1="280" y1="95" x2="190" y2="36"/><line pathLength="1" data-g="srv" x1="280" y1="95" x2="370" y2="36"/><line pathLength="1" data-g="cli" x1="480" y1="280" x2="506" y2="190"/><line pathLength="1" data-g="srv" x1="480" y1="280" x2="506" y2="370"/><line pathLength="1" data-g="cli" x1="80" y1="280" x2="54" y2="190"/><line pathLength="1" data-g="srv" x1="80" y1="280" x2="54" y2="370"/><line pathLength="1" data-g="cli" x1="280" y1="462" x2="110" y2="524"/><line pathLength="1" data-g="srv" x1="280" y1="462" x2="280" y2="524"/><line pathLength="1" data-g="srv" x1="280" y1="462" x2="450" y2="524"/><path class="flow" id="flow" pathLength="1" d=""/><circle class="packet" id="packet" r="8"/><g class="n" data-n="s1"><rect x="269" y="84" width="22" height="22" rx="5"/></g><g class="n" data-n="s2"><rect x="469" y="269" width="22" height="22" rx="5"/></g><g class="n" data-n="s3"><rect x="69" y="269" width="22" height="22" rx="5"/></g><g class="n" data-n="s4"><rect x="269" y="451" width="22" height="22" rx="5"/></g><g class="n" data-n="r1"><circle cx="280" cy="165" r="29"/><text x="280" y="165">R1</text></g><g class="n" data-n="r2"><circle cx="395" cy="280" r="29"/><text x="395" y="280">R2</text></g><g class="n" data-n="r3"><circle cx="165" cy="280" r="29"/><text x="165" y="280">R3</text></g><g class="n" data-n="r4"><circle cx="280" cy="395" r="29"/><text x="280" y="395">R4</text></g><g class="n" data-n="c1"><rect x="140" y="15" width="100" height="42" rx="12"/><text x="190" y="36">Client 1</text></g><g class="n srv" data-n="dns"><rect x="320" y="15" width="100" height="42" rx="12"/><text x="370" y="36">DNS</text></g><g class="n" data-n="c3"><rect x="4" y="169" width="100" height="42" rx="12"/><text x="54" y="190">Client 3</text></g><g class="n srv" data-n="mail"><rect x="4" y="349" width="100" height="42" rx="12"/><text x="54" y="370">Mail</text></g><g class="n" data-n="c2"><rect x="456" y="169" width="100" height="42" rx="12"/><text x="506" y="190">Client 2</text></g><g class="n srv" data-n="web"><rect x="456" y="349" width="100" height="42" rx="12"/><text x="506" y="370">Web</text></g><g class="n" data-n="c4"><rect x="60" y="503" width="100" height="42" rx="12"/><text x="110" y="524">Client 4</text></g><g class="n srv" data-n="voip"><rect x="230" y="503" width="100" height="42" rx="12"/><text x="280" y="524">VoIP</text></g><g class="n srv" data-n="ftp"><rect x="400" y="503" width="100" height="42" rx="12"/><text x="450" y="524">FTP</text></g></svg>
           <div class="net-pick" role="group" aria-label="Show a path"><button type="button" data-p="web" aria-pressed="true"><span data-l="en">Web</span><span data-l="ar">الويب</span></button><button type="button" data-p="dns" aria-pressed="false">DNS</button><button type="button" data-p="mail" aria-pressed="false"><span data-l="en">Mail</span><span data-l="ar">البريد</span></button><button type="button" data-p="ftp" aria-pressed="false">FTP</button><button type="button" data-p="voip" aria-pressed="false">VoIP</button><button type="button" data-p="down" aria-pressed="false"><span data-l="en">R1–R2 link down</span><span data-l="ar">انقطاع R1–R2</span></button></div>
-          <p class="net-say" id="netSay" aria-live="polite"></p>
+          <p class="net-say" id="netSay" aria-live="off"></p>
         </div>
+       </div>
       </article>
 
-      <div class="cards">
+      <div class="cards-track" id="cardsTrack"><div class="cards">
       <a class="card reveal" href="https://f7-7.github.io/" target="_blank" rel="noopener">
         <div class="frame">
           <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>f7-7.github.io</span></div>
@@ -141,7 +153,7 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
           <div class="shot"><img src="assets/shots/cos324-tall.webp?v=3" alt="COS 324 study website" loading="lazy">
             <span class="open" aria-hidden="true"><span data-l="en">Open site</span><span data-l="ar">افتح الموقع</span> ↗</span></div>
         </div>
-        <div class="row-name"><strong>COS 324 · IT Project Management</strong><small><span data-l="en">Course study website</span><span data-l="ar">موقع مذاكرة لمقرر جامعي</span></small></div>
+        <div class="row-name"><strong>COS 324<span class="sub"> · IT Project Management</span></strong><small><span data-l="en">Course study website</span><span data-l="ar">موقع مذاكرة لمقرر جامعي</span></small></div>
         <p>
           <span data-l="en">465 slides in 10 chapters with search, 7 question banks with a quiz mode, and Arabic translation of the slides.</span>
           <span data-l="ar">465 شريحة في 10 فصول مع بحث، و7 بنوك أسئلة مع وضع اختبار، وترجمة عربية للشرائح.</span>
@@ -157,7 +169,7 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
         <div class="row-name"><strong>MGAT 103</strong><small><span data-l="en">Question bank</span><span data-l="ar">بنك أسئلة</span></small></div>
         <p>
           <span data-l="en">328 questions with chapter summaries and practice tests.</span>
-          <span data-l="ar">328 سؤالًا مع ملخصات للفصول واختبارات تدريبية.</span>
+          <span data-l="ar">328 سؤالا مع ملخصات للفصول واختبارات تدريبية.</span>
         </p>
       </a>
 
@@ -170,10 +182,10 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
         <div class="row-name"><strong>MGAT 412</strong><small><span data-l="en">Question bank · English &amp; Arabic</span><span data-l="ar">بنك أسئلة · عربي وإنجليزي</span></small></div>
         <p>
           <span data-l="en">230 questions with chapter summaries and practice tests, in English and Arabic.</span>
-          <span data-l="ar">230 سؤالًا مع ملخصات للفصول واختبارات تدريبية، بالعربي والإنجليزي.</span>
+          <span data-l="ar">230 سؤالا مع ملخصات للفصول واختبارات تدريبية، بالعربي والإنجليزي.</span>
         </p>
       </a>
-      </div>
+      </div></div>
 
       <p class="note reveal"><span data-l="en">The three study websites are built with HTML, CSS and JavaScript and deployed on Netlify.</span><span data-l="ar">مواقع المذاكرة الثلاثة مبنية بـ HTML و CSS و JavaScript ومنشورة على Netlify.</span></p>
     </section>
@@ -183,13 +195,17 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
       <div class="stage"><div class="stage-in"><h2 class="big"><span data-l="en">The networking labs</span><span data-l="ar">لابات الشبكات</span></h2>
       <p class="center-sub"><span data-l="en">16 hands-on technical projects in networking</span><span data-l="ar">16 مشروع تقني في الشبكات</span></p></div></div>
 
-      <div class="gallery">
-        <div class="col"><a href="https://f7-7.github.io/guides/ftp/" target="_blank" rel="noopener"><img src="assets/shots/lab-ftp.webp" alt="FTP lab" loading="lazy" width="1200" height="750"><span>FTP</span></a><a href="https://f7-7.github.io/guides/voip/" target="_blank" rel="noopener"><img src="assets/shots/lab-voip.webp" alt="VoIP lab" loading="lazy" width="1200" height="750"><span>VoIP</span></a></div>
-        <div class="col"><a href="https://f7-7.github.io/guides/smtp-pop3/" target="_blank" rel="noopener"><img src="assets/shots/lab-smtp-pop3.webp" alt="SMTP and POP3 lab" loading="lazy" width="1200" height="750"><span>SMTP / POP3</span></a><a href="https://f7-7.github.io/guides/vlan-intervlan/" target="_blank" rel="noopener"><img src="assets/shots/lab-vlan-intervlan.webp" alt="VLAN lab" loading="lazy" width="1200" height="750"><span>VLANs</span></a></div>
-        <div class="col"><a href="https://f7-7.github.io/guides/dns/" target="_blank" rel="noopener"><img src="assets/shots/lab-dns.webp" alt="DNS lab" loading="lazy" width="1200" height="750"><span>DNS</span></a><a href="https://f7-7.github.io/guides/ospf-wan/" target="_blank" rel="noopener"><img src="assets/shots/lab-ospf-wan.webp" alt="OSPF lab" loading="lazy" width="1200" height="750"><span>OSPF</span></a></div>
+      <div class="capture wrap" id="capture">
+        <div class="cap-list">
+          <div class="cap-head" aria-hidden="true"><span>No.</span><span>Protocol</span><span>Info</span><span>Course</span></div>
+          <ol id="labList"></ol>
+        </div>
+        <a class="cap-view" id="capView" href="https://f7-7.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="chrome"><i></i><i></i><i></i><span id="capUrl"></span></span>
+          <span class="cap-shots" id="capShots"></span>
+          <span class="open"><span data-l="en">Open lab</span><span data-l="ar">افتح اللاب</span> ↗</span>
+        </a>
       </div>
-
-      <ol class="lab-list wrap" id="labList"></ol>
     </section>
 
     <!-- EDUCATION & TRAINING -->
@@ -230,7 +246,7 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
     </section>
 
     <!-- CONTACT -->
-    <section class="closing wrap" id="contact">
+    <section class="closing wrap" id="contact"><div class="panel" id="panel">
       <h2 class="big reveal"><span data-l="en">Contact</span><span data-l="ar">تواصل</span></h2>
 
       <div class="contact">
@@ -241,7 +257,7 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
         <a class="btn" href="https://www.linkedin.com/in/fahadawad" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn" href="https://github.com/F7-7" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="btn" href="assets/Fahad_Awad_CV.pdf" download><span data-l="en">Download CV</span><span data-l="ar">تحميل السيرة الذاتية</span> ↓</a>
-      </div>
+      </div></div>
     </section>
 
     <footer class="foot wrap">
@@ -251,6 +267,11 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
   </div>
 </main>
 
-<script src="main.js?v=7" defer></script>
+<!-- the cable and the packet that follow the visitor down the page (decoration) -->
+<div class="route" id="route" aria-hidden="true"><svg><path class="dim" id="r0"/><path class="dim" id="r1"/><path class="dim" id="r2"/><path class="lit" id="l0" pathLength="1"/><path class="lit" id="l2" pathLength="1"/></svg></div>
+<i class="wire" id="wire" aria-hidden="true"></i>
+<i class="trav" id="trav" aria-hidden="true"></i>
+
+<script src="main.js?v=10" defer></script>
 </body>
 </html>
