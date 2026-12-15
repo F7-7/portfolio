@@ -248,17 +248,17 @@ html[lang=ar] .stage .big{font-size:clamp(52px,10vw,148px)}
 .progress{display:none}
 @supports (animation-timeline: view()){
   /* big titles grow in as they enter the screen */
-  .stage-in{animation:stageIn linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  html:not(.touch) .stage-in{animation:stageIn linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
   @keyframes stageIn{from{opacity:.1;transform:translateY(60px) scale(.86)}to{opacity:1;transform:none}}
 
   /* lab columns drift against each other while the gallery crosses the screen */
   .gallery{view-timeline:--gallery block}
-  .col{--amp:90px;animation:colDrift linear both;animation-timeline:--gallery;animation-range:cover}
-  .col:nth-child(2){animation-direction:reverse}
+  html:not(.touch) .col{--amp:90px;animation:colDrift linear both;animation-timeline:--gallery;animation-range:cover}
+  html:not(.touch) .col:nth-child(2){animation-direction:reverse}
   @keyframes colDrift{from{transform:translateY(calc(var(--amp) * -1))}to{transform:translateY(var(--amp))}}
 
   /* each lab screenshot rises in once as it enters */
-  .col a{animation:shotIn linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  html:not(.touch) .col a{animation:shotIn linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
   @keyframes shotIn{from{opacity:.25;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
 
   /* thin reading-progress line under the top bar */
@@ -266,18 +266,6 @@ html[lang=ar] .stage .big{font-size:clamp(52px,10vw,148px)}
   html[dir=rtl] .progress{transform-origin:100% 50%}
   @keyframes grow{to{transform:scaleX(1)}}
 
-  /* touch screens: project screenshots settle from a slight zoom as they cross the screen
-     (desktop keeps its hover scroll on the same image, so this is touch-only) */
-  @media (hover:none){
-    .shot img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
-    @keyframes settle{from{transform:scale(1.1)}to{transform:none}}
-  }
-
-  @media (max-width:680px){
-    /* phones: no column drift (the third row spans both columns, so drifting columns would touch it);
-       each screenshot still rises in as it enters */
-    .col{animation:none}
-  }
 }
 @media (prefers-reduced-motion:reduce){
   .stage-in,.col,.col a,.shot img{animation:none !important}
@@ -292,16 +280,6 @@ html[lang=ar] .stage .big{font-size:clamp(52px,10vw,148px)}
 .about-card-foot{z-index:2}
 .hero-name span{will-change:translate}
 
-/* ---------- phones: one smooth move instead of per-scroll updates ---------- */
-@media (pointer:coarse),(max-width:680px){
-  .hero-photo{will-change:transform;backface-visibility:hidden;transition:transform .7s cubic-bezier(.65,0,.35,1),clip-path .7s cubic-bezier(.65,0,.35,1)}
-  .about-card{background:var(--bg)}
-  .hero-text{transition:opacity .45s ease}
-  .hero-name span{transition:translate .55s cubic-bezier(.65,0,.35,1)}
-  .hero-text.gone .hero-name span:first-child{translate:-18vw 0}
-  .hero-text.gone .hero-name span:last-child{translate:18vw 0}
-  .hero-text.gone{opacity:0;pointer-events:none}
-}
 
 /* phones: no hover, so the "open site" label is always visible */
 @media (hover:none){ .open{opacity:1;transform:none} }
@@ -341,3 +319,55 @@ button.btn{font-family:inherit;color:var(--ink);cursor:pointer}
 .nav-mark.on{opacity:1}
 @media (max-width:680px){ .nav-mark{display:none} }
 @media (prefers-reduced-motion:reduce){ .nav-mark{transition:opacity 200ms ease} }
+
+/* ---------- touch screens (phones, iPads) ----------
+   Nothing is tied to the scroll position: each part plays one short transition when it enters,
+   so a slow frame can never leave it half-way. The photo stays in the hero and the About card has its own. */
+.touch .about-card{background:var(--bg)}
+.touch .about-card img{visibility:visible;mix-blend-mode:multiply}
+.touch .topbar{background:rgba(243,246,250,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+.touch .gallery span,.touch .about-card-foot>span{background:#fff;backdrop-filter:none}
+.touch .marquee{-webkit-mask-image:none;mask-image:none}
+.touch .hero-name span,.touch .col,.touch .stage-in{will-change:auto}
+.touch .stage-in{opacity:0;transform:translateY(24px) scale(.96);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.touch .col a{opacity:0;transform:translateY(18px);transition:opacity .45s var(--ease) var(--d,0s),transform .45s var(--ease) var(--d,0s),scale 160ms var(--ease)}
+.touch .stage-in.in,.touch .col a.in{opacity:1;transform:none}
+.touch .gallery{padding-block:24px 0}
+@media (prefers-reduced-motion:reduce){ .touch .stage-in,.touch .col a{transform:none;transition:opacity .4s ease} }
+
+/* two-column gallery (iPad portrait, small windows): the third pair fills a full row instead of leaving half empty */
+@media (max-width:980px){
+  .col:nth-child(3){grid-column:1 / -1;grid-template-columns:1fr 1fr}
+  html:not(.touch) .col{animation:none}
+}
+
+/* ---------- featured project: the complete network ---------- */
+.feature{display:grid;grid-template-columns:1fr minmax(0,500px);gap:48px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:44px;margin-bottom:56px}
+.feature h3{font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.025em;margin-bottom:8px}
+html[lang=ar] .feature h3{letter-spacing:0;line-height:1.4}
+.feature .meta{color:var(--muted);font-size:14px;margin-bottom:18px}
+.feature .desc{color:var(--body);max-width:58ch}
+.facts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.facts strong{display:block;font-size:20px;letter-spacing:-.01em}
+.facts span{color:var(--muted);font-size:14px;line-height:1.45}
+.facts strong span{color:var(--ink);font-size:inherit}
+.net svg{display:block;width:100%;height:auto;direction:ltr;font-family:var(--font)}
+.net line{stroke:#b9c6d8;stroke-width:2.5}
+.net text{font-size:20px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.net .n rect,.net .n circle{fill:var(--bg);stroke:#b9c6d8;stroke-width:2;transition:fill .2s ease,stroke .2s ease}
+.net .n text{transition:fill .2s ease}
+.net .srv rect{fill:#e3edff;stroke:#a9c6ff}
+.net .n.on rect,.net .n.on circle{fill:var(--accent);stroke:var(--accent)}
+.net .n.on text{fill:#fff}
+.net .flow{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.net .flow.draw{animation:flow .7s cubic-bezier(.65,0,.35,1)}
+@keyframes flow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.net.down #l12{stroke:#c9342b;stroke-dasharray:7 8}
+.net-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.net-pick button{font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .16s var(--ease),background .2s ease,color .2s ease}
+.net-pick button:active{transform:scale(.97)}
+.net-pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.net-say{margin-top:12px;font-size:14px;color:var(--body);min-height:3.2em}
+@media (max-width:980px){ .feature{grid-template-columns:1fr;gap:32px;padding:32px} .net{width:100%;max-width:560px;margin-inline:auto} }
+@media (max-width:680px){ .feature{padding:24px 18px;margin-bottom:44px} .facts{gap:14px 16px} }
+@media (prefers-reduced-motion:reduce){ .net .flow.draw{animation:none} }

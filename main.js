@@ -81,7 +81,7 @@
   const onScroll = [];
   const cssScroll = window.CSS && CSS.supports("animation-timeline: view()");
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (!reduce && !cssScroll && finePointer) {
+  if (!reduce && !cssScroll && finePointer && !root.classList.contains("touch")) {
     onScroll.push(() => {
       stages.forEach(s => {
         const r = s.getBoundingClientRect();
@@ -112,24 +112,10 @@
       end: Math.max(200, b.top + scrollY - Math.max(80, (innerHeight - b.height) / 2)),
     };
   };
-  /* Phones: moving the photo on every scroll event lags a frame behind the finger and shakes.
-     There it moves ONCE with a CSS transition (runs on the GPU), at a scroll threshold. */
-  const touch = matchMedia("(pointer: coarse), (max-width: 680px)").matches;
-  let docked = null;
-  const dock = () => {
-    const on = scrollY > geo.end * (docked ? 0.2 : 0.32);
-    if (on === docked) return;
-    const firstRun = docked === null;
-    docked = on;
-    if (firstRun || reduce) photo.style.transition = "none";
-    photo.style.transform = on ? `translate(calc(-50% + ${geo.dx.toFixed(1)}px), ${geo.dy.toFixed(1)}px) scale(${geo.s.toFixed(4)})` : "";
-    photo.style.clipPath = on ? `inset(0 ${geo.crop.toFixed(2)}% round ${(22 / geo.s).toFixed(1)}px)` : "";
-    heroText.classList.toggle("gone", on && !reduce);
-    if (firstRun) { photo.getBoundingClientRect(); photo.style.transition = ""; }
-  };
+  /* phones and iPads: the photo does not travel (see ".touch" in style.css) */
+  const touch = root.classList.contains("touch");
   const travel = () => {
     if (!geo) measure();
-    if (touch) return dock();
     const t = reduce ? (scrollY > geo.end / 2 ? 1 : 0) : clamp(scrollY / geo.end);
     const p = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     const s = 1 + (geo.s - 1) * p;
@@ -144,8 +130,8 @@
     heroText.style.opacity = Math.max(0, 1 - q * 2.2).toFixed(3);   // gone before it crosses the face
     heroText.style.pointerEvents = q > 0.3 ? "none" : "";
   };
-  onScroll.push(travel);
-  const remeasure = () => { geo = null; docked = null; queue(); };
+  if (!touch) onScroll.push(travel);
+  const remeasure = () => { geo = null; queue(); };
   // phone address bars fire "resize" while scrolling: only react to a real width change
   let width = innerWidth;
   addEventListener("resize", () => { if (!touch || innerWidth !== width) { width = innerWidth; remeasure(); } });
@@ -169,6 +155,10 @@
     });
   }, { rootMargin: "0px 0px 0px 0px", threshold: 0.01 });
   document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
+  if (touch) {
+    document.querySelectorAll(".col a").forEach((a, i) => a.style.setProperty("--d", (i % 2 * 0.07).toFixed(2) + "s"));
+    document.querySelectorAll(".stage-in,.col a").forEach(el => io.observe(el));
+  }
 
   /* iOS Safari only shows :active (the press feedback) when the page listens for touches */
   addEventListener("touchstart", () => {}, { passive: true });
@@ -230,5 +220,31 @@
     const go = () => document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = "eager"; });
     if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 600);
   });
+
+  /* ---------- conclusion project: show the path a packet takes ----------
+     Paths follow the project's own routing tables and its tracert results. */
+  const AT = {"c1": [190, 36], "dns": [370, 36], "c3": [54, 190], "mail": [54, 370], "c2": [506, 190], "web": [506, 370], "c4": [110, 524], "voip": [280, 524], "ftp": [450, 524], "r1": [280, 165], "r2": [395, 280], "r3": [165, 280], "r4": [280, 395], "s1": [280, 95], "s2": [480, 280], "s3": [80, 280], "s4": [280, 462]};
+  const PATHS = {
+    web:  ["c1 s1 r1 r2 s2 web",  "Client 1 opens the website: R1 → R2 → web server.", "الجهاز 1 يفتح الموقع: R1 ثم R2 ثم خادم الويب."],
+    dns:  ["c1 s1 dns",           "Client 1 asks for a name: the DNS server is on the same LAN, so no router is needed.", "الجهاز 1 يسأل عن اسم: خادم DNS في نفس الشبكة المحلية، فما يحتاج راوتر."],
+    mail: ["c1 s1 r1 r3 s3 mail", "Client 1 sends an email: R1 → R3 → mail server.", "الجهاز 1 يرسل بريد: R1 ثم R3 ثم خادم البريد."],
+    ftp:  ["c1 s1 r1 r4 s4 ftp",  "Client 1 downloads a file: R1 → R4 → FTP server.", "الجهاز 1 يحمّل ملف: R1 ثم R4 ثم خادم FTP."],
+    voip: ["c1 s1 r1 r4 s4 voip", "Client 1 starts a call: R1 → R4 → VoIP server.", "الجهاز 1 يبدأ مكالمة: R1 ثم R4 ثم خادم VoIP."],
+    down: ["c1 s1 r1 r3 r2 s2 c2","The R1–R2 link is down: Client 1 still reaches Client 2 through R3.", "الوصلة بين R1 و R2 مقطوعة: الجهاز 1 يوصل للجهاز 2 عبر R3."],
+  };
+  const net = document.getElementById("net"), flow = document.getElementById("flow"), say = document.getElementById("netSay");
+  let picked = "web";
+  const showPath = draw => {
+    const [route, en, ar] = PATHS[picked], hops = route.split(" ");
+    flow.setAttribute("d", "M" + hops.map(h => AT[h].join(" ")).join("L"));
+    net.querySelectorAll("[data-n]").forEach(g => g.classList.toggle("on", hops.includes(g.dataset.n)));
+    net.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === picked));
+    net.classList.toggle("down", picked === "down");
+    say.textContent = root.lang === "ar" ? ar : en;
+    if (draw) { flow.classList.remove("draw"); flow.getBoundingClientRect(); flow.classList.add("draw"); }
+  };
+  net.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => { picked = b.dataset.p; showPath(true); }));
+  new MutationObserver(() => showPath(false)).observe(root, { attributes: true, attributeFilter: ["lang"] });
+  showPath(false);
 
 })();

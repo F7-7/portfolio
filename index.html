@@ -13,7 +13,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2316181d%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2228%22 fill=%22white%22 text-anchor=%22middle%22%3EFA%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=4">
+<script>
+/* phones and iPads (an iPad with a trackpad reports a mouse, so it is recognised separately) */
+if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.maxTouchPoints > 1 && /Mac|iPad/.test(navigator.platform))) document.documentElement.classList.add("touch");
+</script>
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -97,6 +101,25 @@
     <!-- WORK TABLE -->
     <section class="work wrap" id="work">
       <div class="stage"><div class="stage-in"><h2 class="big"><span data-l="en">Projects</span><span data-l="ar">المشاريع</span></h2></div></div>
+
+      <article class="feature reveal" id="conclusion">
+        <div>
+          <h3><span data-l="en">Conclusion project: one complete network</span><span data-l="ar">مشروع الكونكلوجن: شبكة كاملة</span></h3>
+          <p class="meta"><span data-l="en">Course project · COS 370 · Fall 2026</span><span data-l="ar">مشروع مقرر · COS 370 · خريف 2026</span></p>
+          <p class="desc"><span data-l="en">The networking labs joined into one working network in GNS3 and VMware. Four LANs are connected by four Cisco routers running OSPF, with five servers (DNS, web, mail, FTP and VoIP) and four Windows clients that use all of them.</span><span data-l="ar">لابات الشبكات مجموعة في شبكة واحدة شغّالة على GNS3 و VMware. أربع شبكات محلية تربطها أربعة راوترات Cisco تعمل بـ OSPF، مع خمسة خوادم (DNS والويب والبريد و FTP و VoIP) وأربعة أجهزة Windows تستخدمها كلها.</span></p>
+          <ul class="facts">
+            <li><strong>52 / 52</strong><span data-l="en">ping tests passed</span><span data-l="ar">اختبار ping ناجح</span></li>
+            <li><strong>40 / 40</strong><span data-l="en">DNS answers correct</span><span data-l="ar">إجابة DNS صحيحة</span></li>
+            <li><strong>12 / 12</strong><span data-l="en">emails sent and received</span><span data-l="ar">رسالة بريد أُرسلت ووصلت</span></li>
+            <li><strong><span data-l="en">Failover</span><span data-l="ar">مسار بديل</span></strong><span data-l="en">traffic moved to R3 when the R1–R2 link went down</span><span data-l="ar">انتقلت البيانات عبر R3 عند انقطاع R1–R2</span></li>
+          </ul>
+        </div>
+        <div class="net" id="net">
+          <svg viewBox="0 0 560 560" role="img" aria-label="Network topology: four routers in a full mesh, each with a switch and a LAN. LAN 1: client 1 and DNS. LAN 2: client 2 and web. LAN 3: client 3 and mail. LAN 4: client 4, VoIP and FTP."><line id="l12" x1="280" y1="165" x2="395" y2="280"/><line x1="280" y1="165" x2="165" y2="280"/><line x1="280" y1="165" x2="280" y2="395"/><line x1="395" y1="280" x2="165" y2="280"/><line x1="395" y1="280" x2="280" y2="395"/><line x1="165" y1="280" x2="280" y2="395"/><line x1="280" y1="165" x2="280" y2="95"/><line x1="395" y1="280" x2="480" y2="280"/><line x1="165" y1="280" x2="80" y2="280"/><line x1="280" y1="395" x2="280" y2="462"/><line x1="280" y1="95" x2="190" y2="36"/><line x1="280" y1="95" x2="370" y2="36"/><line x1="480" y1="280" x2="506" y2="190"/><line x1="480" y1="280" x2="506" y2="370"/><line x1="80" y1="280" x2="54" y2="190"/><line x1="80" y1="280" x2="54" y2="370"/><line x1="280" y1="462" x2="110" y2="524"/><line x1="280" y1="462" x2="280" y2="524"/><line x1="280" y1="462" x2="450" y2="524"/><path class="flow" id="flow" pathLength="1" d=""/><g class="n" data-n="s1"><rect x="269" y="84" width="22" height="22" rx="5"/></g><g class="n" data-n="s2"><rect x="469" y="269" width="22" height="22" rx="5"/></g><g class="n" data-n="s3"><rect x="69" y="269" width="22" height="22" rx="5"/></g><g class="n" data-n="s4"><rect x="269" y="451" width="22" height="22" rx="5"/></g><g class="n" data-n="r1"><circle cx="280" cy="165" r="29"/><text x="280" y="165">R1</text></g><g class="n" data-n="r2"><circle cx="395" cy="280" r="29"/><text x="395" y="280">R2</text></g><g class="n" data-n="r3"><circle cx="165" cy="280" r="29"/><text x="165" y="280">R3</text></g><g class="n" data-n="r4"><circle cx="280" cy="395" r="29"/><text x="280" y="395">R4</text></g><g class="n" data-n="c1"><rect x="140" y="15" width="100" height="42" rx="12"/><text x="190" y="36">Client 1</text></g><g class="n srv" data-n="dns"><rect x="320" y="15" width="100" height="42" rx="12"/><text x="370" y="36">DNS</text></g><g class="n" data-n="c3"><rect x="4" y="169" width="100" height="42" rx="12"/><text x="54" y="190">Client 3</text></g><g class="n srv" data-n="mail"><rect x="4" y="349" width="100" height="42" rx="12"/><text x="54" y="370">Mail</text></g><g class="n" data-n="c2"><rect x="456" y="169" width="100" height="42" rx="12"/><text x="506" y="190">Client 2</text></g><g class="n srv" data-n="web"><rect x="456" y="349" width="100" height="42" rx="12"/><text x="506" y="370">Web</text></g><g class="n" data-n="c4"><rect x="60" y="503" width="100" height="42" rx="12"/><text x="110" y="524">Client 4</text></g><g class="n srv" data-n="voip"><rect x="230" y="503" width="100" height="42" rx="12"/><text x="280" y="524">VoIP</text></g><g class="n srv" data-n="ftp"><rect x="400" y="503" width="100" height="42" rx="12"/><text x="450" y="524">FTP</text></g></svg>
+          <div class="net-pick" role="group" aria-label="Show a path"><button type="button" data-p="web" aria-pressed="true"><span data-l="en">Web</span><span data-l="ar">الويب</span></button><button type="button" data-p="dns" aria-pressed="false">DNS</button><button type="button" data-p="mail" aria-pressed="false"><span data-l="en">Mail</span><span data-l="ar">البريد</span></button><button type="button" data-p="ftp" aria-pressed="false">FTP</button><button type="button" data-p="voip" aria-pressed="false">VoIP</button><button type="button" data-p="down" aria-pressed="false"><span data-l="en">R1–R2 link down</span><span data-l="ar">انقطاع R1–R2</span></button></div>
+          <p class="net-say" id="netSay" aria-live="polite"></p>
+        </div>
+      </article>
 
       <div class="cards">
       <a class="card reveal" href="https://f7-7.github.io/" target="_blank" rel="noopener">
@@ -228,6 +251,6 @@
   </div>
 </main>
 
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>
