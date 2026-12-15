@@ -329,11 +329,16 @@ button.btn{font-family:inherit;color:var(--ink);cursor:pointer}
 .touch .gallery span,.touch .about-card-foot>span{background:#fff;backdrop-filter:none}
 .touch .marquee{-webkit-mask-image:none;mask-image:none}
 .touch .hero-name span,.touch .col,.touch .stage-in{will-change:auto}
-.touch .stage-in{opacity:0;transform:translateY(24px) scale(.96);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.touch .col a{opacity:0;transform:translateY(18px);transition:opacity .45s var(--ease) var(--d,0s),transform .45s var(--ease) var(--d,0s),scale 160ms var(--ease)}
+/* the fade is short so nothing looks late; the movement is longer so it can be seen */
+.touch .stage-in{opacity:0;transform:translateY(70px) scale(.84);transition:opacity .4s ease,transform .95s var(--ease)}
+.touch .col a{opacity:.3;transform:translateY(54px) scale(.93);transition:opacity .35s ease var(--d,0s),transform .85s var(--ease) var(--d,0s),scale 160ms var(--ease)}
+.touch .reveal{transform:translateY(34px);transition:opacity .4s ease var(--d,0s),transform .8s var(--ease) var(--d,0s)}
+.touch .card.reveal,.touch .feature.reveal{transform:translateY(56px) scale(.95)}
+.touch .reveal.in{transform:none}
+.touch .marquee-track{animation-duration:38s}
 .touch .stage-in.in,.touch .col a.in{opacity:1;transform:none}
 .touch .gallery{padding-block:24px 0}
-@media (prefers-reduced-motion:reduce){ .touch .stage-in,.touch .col a{transform:none;transition:opacity .4s ease} }
+@media (prefers-reduced-motion:reduce){ .touch .stage-in,.touch .col a,.touch .reveal,.touch .card.reveal,.touch .feature.reveal{transform:none;transition:opacity .4s ease} }
 
 /* two-column gallery (iPad portrait, small windows): the third pair fills a full row instead of leaving half empty */
 @media (max-width:980px){

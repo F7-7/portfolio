@@ -153,10 +153,10 @@
       if (e.target.parentElement.id === "labList") e.target.style.setProperty("--d", Math.min(k++ * 0.04, 0.32).toFixed(2) + "s");
       e.target.classList.add("in"); io.unobserve(e.target);
     });
-  }, { rootMargin: "0px 0px 0px 0px", threshold: 0.01 });
+  }, { rootMargin: touch ? "0px 0px -7% 0px" : "0px", threshold: 0.01 });   // touch: start once the part is really on screen
   document.querySelectorAll(".reveal:not(.in)").forEach(el => io.observe(el));
   if (touch) {
-    document.querySelectorAll(".col a").forEach((a, i) => a.style.setProperty("--d", (i % 2 * 0.07).toFixed(2) + "s"));
+    document.querySelectorAll(".col a").forEach((a, i) => a.style.setProperty("--d", (Math.floor(i / 2) * 0.09).toFixed(2) + "s"));
     document.querySelectorAll(".stage-in,.col a").forEach(el => io.observe(el));
   }
 
@@ -243,8 +243,19 @@
     say.textContent = root.lang === "ar" ? ar : en;
     if (draw) { flow.classList.remove("draw"); flow.getBoundingClientRect(); flow.classList.add("draw"); }
   };
-  net.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => { picked = b.dataset.p; showPath(true); }));
+  net.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => { stopTour(); picked = b.dataset.p; showPath(true); }));
   new MutationObserver(() => showPath(false)).observe(root, { attributes: true, attributeFilter: ["lang"] });
   showPath(false);
+  /* the first time the diagram is seen it plays every path once, then rests on "Web"; any tap stops it */
+  let tour = 0;
+  const stopTour = () => { clearInterval(tour); tour = 0; say.setAttribute("aria-live", "polite"); };
+  if (!reduce) new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return;
+    o.disconnect();
+    const order = ["web", "mail", "ftp", "voip", "dns", "down", "web"]; let i = 0;
+    say.setAttribute("aria-live", "off");
+    const step = () => { picked = order[i++]; showPath(true); if (i === order.length) stopTour(); };
+    step(); tour = setInterval(step, 1900);
+  }, { threshold: 0.5 }).observe(net.querySelector("svg"));
 
 })();
