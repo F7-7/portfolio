@@ -449,14 +449,24 @@ body{position:relative}
 .touch.pin .feature{height:350svh}
 .stop{position:absolute;width:13px;height:13px;margin:-6.5px;border-radius:4px;background:var(--bg);border:2px solid #2d4673;transition:background-color .25s ease,border-color .25s ease,scale .4s var(--ease)}
 .stop.on{background:var(--accent);border-color:#a9cbff;scale:1.15}
-.wire{position:fixed;left:-1px;top:0;width:2px;height:100px;z-index:2;background:linear-gradient(to bottom,rgba(91,155,255,.25),var(--accent));transform-origin:50% 0;pointer-events:none;visibility:hidden}
-.trav{position:fixed;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;z-index:45;background:#fff;box-shadow:0 0 0 5px rgba(91,155,255,.4),0 0 26px 8px rgba(91,155,255,.55);pointer-events:none;opacity:0;transition:opacity .25s ease}
-.trav::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--accent);opacity:0}
-.trav.wait::after{animation:ping 2s ease-out infinite}
+/* The packet is part of the page, so the browser itself scrolls it and it cannot lag behind a finger:
+   .dotPath rides the two curved cables, .rail-stick is "sticky" and stays at mid-screen along the straight one.
+   Only the flights inside the pinned network use a fixed element (.trav). */
+.ride{position:absolute;left:0;top:0;width:100%;height:0;z-index:45;pointer-events:none;overflow-x:clip}
+.ride s{position:absolute;width:0;visibility:hidden}.svh{height:100vh;height:100svh}.lvh{height:100vh;height:100lvh}
+.rail-box{position:absolute;direction:ltr;width:80px;margin-left:-40px;padding:20px 0;overflow:clip}
+.rail-stick{position:sticky;width:0;height:0;margin-left:40px}
+.wire{position:absolute;left:-1px;bottom:0;width:2px;height:100vh;background:linear-gradient(to bottom,rgba(91,155,255,.25) 50%,var(--accent));opacity:0}
+.dot{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(91,155,255,.4),0 0 26px 8px rgba(91,155,255,.55);pointer-events:none;opacity:0}
+.dot.show,.wire.show{opacity:1}
+#dotPath,.trav{will-change:transform}
+.trav{position:fixed;z-index:45}
+.dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--accent);opacity:0}
+.dot.wait::after{animation:ping 2s ease-out infinite}
 @keyframes ping{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}
 .panel .btn.primary{position:relative}
 .panel .btn.primary::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:2px solid #9cc3ff;opacity:0;pointer-events:none}
 .panel .btn.primary.hit::after{animation:hit .9s ease-out}
 @keyframes hit{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.06,1.5)}}
-@media (prefers-reduced-motion:reduce){ .trav,.wire{display:none} .cap-shots img{transform:none;transition:opacity .2s ease} .panel .btn.primary.hit::after{animation:none} }
+@media (prefers-reduced-motion:reduce){ .trav,.ride{display:none} .cap-shots img{transform:none;transition:opacity .2s ease} .panel .btn.primary.hit::after{animation:none} }
 @media (max-width:980px) and (min-height:900px){ .pin .cards-track{margin-top:-16svh;height:220svh} }

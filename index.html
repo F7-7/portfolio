@@ -19,7 +19,7 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
 /* "pin": the network and the project list hold the screen while you scroll. Not on phones, very short windows or with reduced motion. */
 if (matchMedia("(min-width: 981px) and (min-height: 600px) and (prefers-reduced-motion: no-preference), (min-width: 681px) and (min-height: 900px) and (prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("pin");
 </script>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -142,8 +142,8 @@ if (matchMedia("(min-width: 981px) and (min-height: 600px) and (prefers-reduced-
         </div>
         <div class="row-name"><strong>Fahad Net Lab</strong><small><span data-l="en">Personal project · Oct 2026 – present</span><span data-l="ar">مشروع شخصي · أكتوبر 2026 – الآن</span></small></div>
         <p>
-          <span data-l="en">A website documenting 16 hands-on technical projects in networking, in English and Arabic. Each project has the setup steps, the commands and configurations, and the original Wireshark capture to download. Built with AI-assisted development and hosted on GitHub Pages.</span>
-          <span data-l="ar">موقع يوثّق 16 مشروع تقني في الشبكات بالعربي والإنجليزي. كل مشروع فيه خطوات التجهيز والأوامر والإعدادات، وملف Wireshark الأصلي للتحميل. بنيته بمساعدة الذكاء الاصطناعي، ومستضاف على GitHub Pages.</span>
+          <span data-l="en">A website documenting 17 hands-on technical projects in networking, in English and Arabic. The projects have the setup steps, the commands and configurations, and the original Wireshark capture to download. Built with AI-assisted development and hosted on GitHub Pages.</span>
+          <span data-l="ar">موقع يوثّق 17 مشروع تقني في الشبكات بالعربي والإنجليزي. المشاريع فيها خطوات التجهيز والأوامر والإعدادات، وملف Wireshark الأصلي للتحميل. بنيته بمساعدة الذكاء الاصطناعي، ومستضاف على GitHub Pages.</span>
         </p>
       </a>
 
@@ -193,7 +193,7 @@ if (matchMedia("(min-width: 981px) and (min-height: 600px) and (prefers-reduced-
     <!-- LABS -->
     <section class="labs" id="labs">
       <div class="stage"><div class="stage-in"><h2 class="big"><span data-l="en">The networking labs</span><span data-l="ar">لابات الشبكات</span></h2>
-      <p class="center-sub"><span data-l="en">16 hands-on technical projects in networking</span><span data-l="ar">16 مشروع تقني في الشبكات</span></p></div></div>
+      <p class="center-sub"><span data-l="en">17 hands-on technical projects in networking</span><span data-l="ar">17 مشروع تقني في الشبكات</span></p></div></div>
 
       <div class="capture wrap" id="capture">
         <div class="cap-list">
@@ -269,9 +269,13 @@ if (matchMedia("(min-width: 981px) and (min-height: 600px) and (prefers-reduced-
 
 <!-- the cable and the packet that follow the visitor down the page (decoration) -->
 <div class="route" id="route" aria-hidden="true"><svg><path class="dim" id="r0"/><path class="dim" id="r1"/><path class="dim" id="r2"/><path class="lit" id="l0" pathLength="1"/><path class="lit" id="l2" pathLength="1"/></svg></div>
-<i class="wire" id="wire" aria-hidden="true"></i>
-<i class="trav" id="trav" aria-hidden="true"></i>
+<div class="ride" id="ride" aria-hidden="true">
+  <i class="dot" id="dotPath"></i>
+  <div class="rail-box" id="railBox"><div class="rail-stick" id="railStick"><b class="wire"></b><i class="dot" id="dotRail"></i></div></div>
+  <s class="svh"></s><s class="lvh"></s>
+</div>
+<i class="dot trav" id="trav" aria-hidden="true"></i>
 
-<script src="main.js?v=10" defer></script>
+<script src="main.js?v=12" defer></script>
 </body>
 </html>

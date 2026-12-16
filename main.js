@@ -2,7 +2,7 @@
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- the 16 labs (from f7-7.github.io) ---------- */
+  /* ---------- the 17 labs (from f7-7.github.io) ---------- */
   const LABS = [
     ["ftp", "FTP", "#ffb454", "COS 370", "Capturing and analysing an FTP session", "التقاط جلسة FTP وتحليلها"],
     ["ftp-bulk", "FTP", "#ffb454", "COS 370", "Transferring a 10 KB file over FTP", "نقل ملف 10KB عبر FTP"],
@@ -20,6 +20,7 @@
     ["ip-fragmentation", "IPv4", "#9db8ff", "COS 372", "IP fragmentation across three routers", "تجزئة IP عبر ثلاثة راوترات"],
     ["ospf-header", "OSPF", "#ffd75e", "COS 372", "Inside the OSPF header", "داخل هيدر OSPF"],
     ["ip-options", "IPv4", "#9db8ff", "COS 372", "IP options: Record Route and Timestamp", "خيارات IP: Record Route و Timestamp"],
+    ["conclusion", "OSPF", "#ffd75e", "COS 370", "Conclusion project: one complete network", "مشروع الكونكلوجن: شبكة كاملة"],
   ];
 
   // the first time the rows arrive one by one, like packets in a capture; a language switch only swaps the text
@@ -119,7 +120,8 @@
   const [first, last] = document.querySelectorAll(".hero-name span");
   let geo = null;
   const measure = () => {
-    photo.style.transform = ""; photo.style.clipPath = "";
+    const was = photo.style.transform;
+    photo.style.transform = "";
     const a = photo.getBoundingClientRect(), b = card.getBoundingClientRect();
     geo = {
       dx: (b.left + b.width / 2) - (a.left + a.width / 2),
@@ -128,6 +130,7 @@
       crop: Math.max(0, (b.height - b.width) / 2 / b.height * 100),
       end: Math.max(200, b.top + scrollY - Math.max(80, (innerHeight - b.height) / 2)),
     };
+    photo.style.transform = was;
   };
   /* phones and iPads: the photo does not travel (see ".touch" in style.css) */
   const touch = root.classList.contains("touch");
@@ -380,7 +383,7 @@
       if (!map) survey();
       const y = scrollY, from = map.y5 - map.mid;
       g.go = touch ? (y > innerHeight * .12 ? 1 : 0) : clamp(y / (map.y3 - map.mid));
-      g.end = touch ? (y > from + (map.max - from) * .5 ? 1 : 0) : clamp((y - from) / Math.max(1, map.max - from - 2));
+      g.end = (val.go || 0) < .997 ? 0 : touch ? (y > from + (map.max - from) * .5 ? 1 : 0) : clamp((y - from) / Math.max(1, map.max - from - 2));
     }
     return g;
   };
@@ -398,8 +401,8 @@
 
   /* ---------- the packet that travels with the visitor ----------
      It waits under the name, follows the cable in the margin, goes through the project's network, and ends on the email button.
-     On iPads and phones the cable part is a fixed element (the browser keeps it still by itself); only the short flights are animated. */
-  const trav = document.getElementById("trav"), wire = document.getElementById("wire"), route = document.getElementById("route");
+     The browser itself scrolls it (see .ride in style.css); only the short flights are animated here. */
+  const trav = document.getElementById("trav"), dotPath = document.getElementById("dotPath"), dotRail = document.getElementById("dotRail"), railBox = document.getElementById("railBox"), railStick = document.getElementById("railStick"), wire = railStick.querySelector(".wire"), route = document.getElementById("route");
   const mail = document.querySelector("#contact .btn.primary"), svgEl = net.querySelector("svg"), heroEl = document.querySelector(".hero");
   const line = id => document.getElementById(id);
   const stopAt = ["#about .eyebrow", "#work .stage-in", "#capture", "#education .big"].map(q => document.querySelector(q));
@@ -410,9 +413,11 @@
   const docLeft = el => { let x = 0; for (let e = el; e; e = e.offsetParent) x += e.offsetLeft; return x; };
   let map = null;
   const survey = () => {
-    const w = root.clientWidth, h = innerHeight, about = document.querySelector(".about"), rtl = root.dir === "rtl";
+    const w = root.clientWidth, about = document.querySelector(".about"), rtl = root.dir === "rtl";
+    // the phone's address bar comes and goes while scrolling: use the two fixed heights, so the packet does not jump with it
+    const h = document.querySelector(".svh").offsetHeight || innerHeight, tall = Math.max(h, document.querySelector(".lvh").offsetHeight);
     const left = docLeft(about), right = left + about.offsetWidth, margin = w - right, off = Math.min(36, margin / 2);
-    const x = Math.round(rtl ? left - off : right + off), mid = h * .5, max = root.scrollHeight - h;
+    const x = Math.round(rtl ? left - off : right + off), mid = Math.round(h * .5), max = root.scrollHeight - tall;
     const y0 = docTop(heroEl) + heroEl.offsetHeight - 26, y3 = y0 + h * .42;
     const bx = Math.round(docLeft(mail) + mail.offsetWidth / 2), by = Math.round(docTop(mail) - 3), y5 = Math.round(Math.min(max - h * .3 + mid, by - 70));
     const cx = Math.round(w / 2), s = x > cx ? 1 : -1, r = Math.min(34, (Math.abs(x - bx)) / 3), g = by - 24;   // cable with rounded corners, only through empty space
@@ -424,38 +429,49 @@
     line("r2").setAttribute("d", end); line("l2").setAttribute("d", end);
     map.r0 = line("r0").getTotalLength(); map.r2 = line("r2").getTotalLength();
     stops.forEach((s, i) => { s.style.left = x + "px"; s.style.top = map.stops[i] + "px"; });
-    wire.style.height = h + "px";
+    railBox.style.left = x + "px"; railBox.style.top = Math.round(y3) - 20 + "px"; railBox.style.height = y5 - Math.round(y3) + 40 + "px"; railStick.style.top = mid + "px";
   };
   const onNet = () => { const r = svgEl.getBoundingClientRect(), k = r.width / 560; return [r.left + tip[0] * k, r.top + tip[1] * k]; };
   const hop = (a, b, t) => { const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; return [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e - Math.sin(Math.PI * e) * 46]; };
   const at = n => { const r = svgEl.getBoundingClientRect(), k = r.width / 560, e = EDGE[n]; return [r.left + e[0] * k, r.top + e[1] * k]; };
   const EDGE = { c1: edge("c1", "s1"), c2: edge("c2", "s2"), web: edge("web", "s2") };
   const soft = t => !touch ? t : t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;   // timed flights start and stop gently
-  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  let landed = false;
-  const place = () => {
-    const y = scrollY, m = map, a = val.go || 0, z = val.end || 0, rail = [m.x, Math.max(m.mid, m.y3 - y)];
-    let pos = rail, show = true;
-    if (a < 1) { pos = along("r0", soft(a)); pos[1] -= y; if (touch) pos = mix(pos, rail, soft(a) ** 3); }
-    else if (z > 0) { pos = along("r2", soft(z)); pos[1] -= y; if (touch) pos = mix(rail, pos, 1 - (1 - soft(z)) ** 3); }
-    else if (root.classList.contains("pin")) {
-      const p = val.net || 0;
-      if (p > .57 && p < .63) pos = hop(rail, at("c1"), seg(p, .57, .63));
-      else if (p >= .63 && p < .79) pos = onNet();
-      else if (p >= .79 && p < .83) pos = hop(at("web"), at("c1"), seg(p, .79, .83));
-      else if (p >= .83 && p < .95) pos = onNet();
-      else if (p >= .95 && p < 1) pos = hop(at("c2"), rail, seg(p, .95, 1));
+  let landed = false, mode = "", here = null;
+  const show = (el, on) => el.classList.toggle("show", on);
+  /* returns true while the packet is still on its way to where it should be */
+  const place = dt => {
+    let chasing = false;
+    const y = scrollY, m = map, a = val.go || 0, z = val.end || 0, p = val.net || 0, pinned = root.classList.contains("pin");
+    const was = mode, railY = Math.min(Math.max(m.mid, m.y3 - y), m.y5 - y);
+    mode = a < .997 ? "out" : z > .003 ? "in" : pinned && (p > .57 && p < 1 || was === "net" && Math.hypot(here[0] - m.x, here[1] - railY) > 5) ? "net" : "rail";
+    if (mode === "out" || mode === "in") {
+      const q = mode === "out" ? along("r0", soft(a)) : along("r2", soft(z));
+      dotPath.style.transform = `translate3d(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px,0)`;
+    } else if (mode === "net") {
+      const rail = [m.x, railY];
+      const goal = p <= .57 || p >= 1 ? rail : p < .63 ? hop(rail, at("c1"), seg(p, .57, .63)) : p < .79 ? onNet() : p < .83 ? hop(at("web"), at("c1"), seg(p, .79, .83)) : p < .95 ? onNet() : hop(at("c2"), rail, seg(p, .95, 1));
+      // it never moves faster than the eye can follow, even when the visitor scrolls the whole scene in one go
+      if (was !== "net") { const r = dotRail.getBoundingClientRect(); here = [r.left + 7, r.top + 7]; }
+      const dx = goal[0] - here[0], dy = goal[1] - here[1], far = Math.hypot(dx, dy), step = Math.max(1500, far * 5) * dt;
+      const pos = here = far <= step ? goal : [here[0] + dx / far * step, here[1] + dy / far * step];
+      chasing = true;
+      trav.style.transform = `translate3d(${pos[0].toFixed(1)}px,${pos[1].toFixed(1)}px,0)`;
     }
-    trav.style.opacity = 1; trav.style.transform = `translate3d(${pos[0].toFixed(1)}px,${pos[1].toFixed(1)}px,0)`;
-    trav.classList.toggle("wait", a < .02);
-    const top = Math.max(0, m.y3 - y), bottom = Math.min(m.mid, m.y5 - y), lit = a >= 1 && bottom > top;
-    wire.style.visibility = lit ? "visible" : "hidden";
-    if (lit) wire.style.transform = `translate3d(${m.x}px,${top.toFixed(1)}px,0) scaleY(${((bottom - top) / m.h).toFixed(4)})`;
+    show(dotPath, mode === "out" || mode === "in"); show(trav, mode === "net"); show(dotRail, mode === "rail"); show(wire, mode !== "out");
+    dotPath.classList.toggle("wait", a < .02);
+    // the visitor scrolled on while the packet was still on the first cable: it runs down the straight cable to catch up
+    if (was === "out" && mode === "rail" && railStick.animate) {
+      const gap = Math.max(m.y3 - y - railY, -railY - 20);
+      if (gap < -3) railStick.animate([{ transform: `translateY(${gap}px)` }, { transform: "none" }], { duration: Math.min(1000, 350 - gap * 1.4), easing: "cubic-bezier(.45,0,.2,1)" });
+    }
     line("l0").style.strokeDashoffset = (1 - soft(a)).toFixed(4);
     line("l2").style.strokeDashoffset = (1 - soft(z)).toFixed(4);
-    stops.forEach((s, i) => s.classList.toggle("on", a >= 1 && y + m.mid >= m.stops[i]));
+    stops.forEach((s, i) => s.classList.toggle("on", mode !== "out" && y + m.mid >= m.stops[i]));
     if (z > .985 !== landed) { landed = z > .985; mail.classList.toggle("hit", landed); }
+    return chasing;
   };
+  /* phones and iPads: one flight takes two seconds; if its cable is already off the screen it hurries */
+  const flight = (k, v, d) => d < 0 ? 1.4 : k === "go" && v > 0 && map && along("r0", soft(v))[1] < scrollY - 30 ? 2.5 : .5;
   /* the lab level with the packet is the selected one; moving the mouse over a row selects that one instead */
   const pickRow = () => {
     const r = labList.getBoundingClientRect();
@@ -488,12 +504,15 @@
       if (v === undefined || reduce) v = k === "net" && !reduce ? 0 : g[k];
       const d = g[k] - v;
       if (k === "net" && (touch || !root.classList.contains("pin"))) v += Math.sign(d) * Math.min(Math.abs(d), dt * netSpeed(v, d));
-      else if (touch && (k === "go" || k === "end")) v += Math.sign(d) * Math.min(Math.abs(d), dt * (d < 0 ? 1.4 : .5));   // one flight takes two seconds
-      else v += d * (1 - Math.exp(-dt / .14));
+      else if (touch && (k === "go" || k === "end")) v += Math.sign(d) * Math.min(Math.abs(d), dt * flight(k, v, d));
+      else {
+        const step = d * (1 - Math.exp(-dt / .14)), most = k === "go" || k === "end" ? dt * 1.5 : 1;   // a fast fling to the end must not throw the packet across the screen
+        v += Math.max(-most, Math.min(most, step));
+      }
       if (Math.abs(g[k] - v) < .0006) v = g[k]; else busy = true;
       val[k] = v; apply[k](v);
     }
-    if (!reduce) place();
+    if (!reduce && place(dt)) busy = true;
     ticking = busy;
     if (busy) requestAnimationFrame(tick);
   };
@@ -511,7 +530,8 @@
   [document.body, ...document.querySelectorAll("#contact .btn")].forEach(el => sizes.observe(el));   // the buttons shift when the web font arrives
   document.fonts && document.fonts.ready.then(resurvey);
   addEventListener("resize", resurvey);
-  new MutationObserver(resurvey).observe(root, { attributes: true, attributeFilter: ["lang", "class"] });
+  // a language switch mirrors the page, so the photo's landing place has to be measured again too
+  new MutationObserver(() => { remeasure(); resurvey(); }).observe(root, { attributes: true, attributeFilter: ["lang", "dir", "class"] });
   wake();
 
 })();
