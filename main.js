@@ -62,7 +62,9 @@
   });
   let saved = null;
   try { saved = localStorage.getItem("lang"); } catch (e) {}
-  setLang(saved === "ar" ? "ar" : "en");
+  // first visit: follow the language of the visitor's device; a language they chose before always wins
+  const deviceAr = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]).some(l => /^ar\b/i.test(l));
+  setLang(saved === "ar" || (saved === null && deviceAr) ? "ar" : "en");
 
   /* ---------- split the first paragraph into words (whole words, so Arabic letters stay joined) ---------- */
   const lead = document.getElementById("lead");
@@ -159,6 +161,15 @@
   addEventListener("load", remeasure);
   document.fonts && document.fonts.ready.then(remeasure);
   new ResizeObserver(remeasure).observe(document.querySelector(".about"));
+
+  /* the "seeking co-op" bar: appears once the intro is behind, and steps aside at the contact panel */
+  const avail = document.getElementById("avail"), availX = document.getElementById("availX");
+  let availOff = false; try { availOff = sessionStorage.getItem("availOff") === "1"; } catch (e) {}
+  availX.addEventListener("click", () => { availOff = true; avail.classList.remove("on"); try { sessionStorage.setItem("availOff", "1"); } catch (e) {} });
+  onScroll.push(() => {
+    const hero = document.querySelector(".hero").offsetHeight, c = document.getElementById("contact").getBoundingClientRect().top;
+    avail.classList.toggle("on", !availOff && scrollY > hero * 0.8 && c > innerHeight * 0.82);
+  });
 
   let queued = false;
   const frame = () => { queued = false; onScroll.forEach(f => f()); };

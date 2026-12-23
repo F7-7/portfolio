@@ -470,3 +470,17 @@ body{position:relative}
 @keyframes hit{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.06,1.5)}}
 @media (prefers-reduced-motion:reduce){ .trav,.ride{display:none} .cap-shots img{transform:none;transition:opacity .2s ease} .panel .btn.primary.hit::after{animation:none} }
 @media (max-width:980px) and (min-height:900px){ .pin .cards-track{margin-top:-16svh;height:220svh} }
+
+/* ---------- the "seeking co-op" bar ---------- */
+.avail{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;border-radius:999px;background:rgba(16,28,49,.94);border:1px solid rgba(91,155,255,.32);box-shadow:0 14px 40px -14px rgba(0,0,0,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transform:translate(-50%,14px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .45s var(--ease),visibility 0s .45s;max-width:calc(100vw - 20px)}
+.avail.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s ease,transform .45s var(--ease),visibility 0s}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18);flex:none;margin-inline-end:4px}
+.avail-t{font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;padding-inline-end:6px}
+.avail-b{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.08);white-space:nowrap;transition:background-color .2s ease,scale .16s ease}
+.avail-b:first-of-type{background:var(--btn)}
+.avail-b:active{scale:.96}
+.avail-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:none;border:0;cursor:pointer}
+.avail-x svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+@media (hover:hover){.avail-b:hover{background:rgba(255,255,255,.16)}.avail-b:first-of-type:hover{background:#3b7bff}.avail-x:hover{color:var(--ink)}}
+@media (max-width:420px){.avail{padding-inline-start:12px;gap:2px}.avail-t{font-size:13px;padding-inline-end:2px}.avail-b{padding:0 12px;font-size:13px}.avail-dot{display:none}}
+@media (prefers-reduced-motion:reduce){.avail,.avail.on{transition:opacity .2s ease,visibility 0s}}

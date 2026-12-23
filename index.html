@@ -7,7 +7,12 @@
 <meta name="description" content="Fahad Awad, Computer Science student at King Saud University. Networking labs, Wireshark captures and course study websites.">
 <meta property="og:title" content="Fahad Awad · Portfolio">
 <meta property="og:description" content="Computer Science student at King Saud University, focusing on networking and cybersecurity.">
-<meta property="og:image" content="https://f7-7.github.io/portfolio/assets/photo.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://f7-7.github.io/portfolio/">
+<meta property="og:image" content="https://f7-7.github.io/portfolio/assets/og.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Fahad Awad, Computer Science student, seeking cooperative training in June 2027">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1424">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +24,7 @@ if (matchMedia("(pointer: coarse), (max-width: 680px)").matches || (navigator.ma
 /* "pin": the network and the project list hold the screen while you scroll. Not on phones, very short windows or with reduced motion. */
 if (matchMedia("(min-width: 981px) and (min-height: 600px) and (prefers-reduced-motion: no-preference), (min-width: 681px) and (min-height: 900px) and (prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("pin");
 </script>
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -276,6 +281,14 @@ if (matchMedia("(min-width: 981px) and (min-height: 600px) and (prefers-reduced-
 </div>
 <i class="dot trav" id="trav" aria-hidden="true"></i>
 
-<script src="main.js?v=12" defer></script>
+<aside class="avail" id="avail" aria-label="Cooperative training availability">
+  <span class="avail-dot" aria-hidden="true"></span>
+  <span class="avail-t"><span data-l="en">Seeking co-op · June 2027</span><span data-l="ar">تدريب تعاوني · يونيو 2027</span></span>
+  <a class="avail-b" href="assets/Fahad_Awad_CV.pdf" download><span data-l="en">CV</span><span data-l="ar">السيرة</span></a>
+  <a class="avail-b" href="mailto:fahad7v6@gmail.com"><span data-l="en">Email</span><span data-l="ar">الإيميل</span></a>
+  <button class="avail-x" id="availX" type="button" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+</aside>
+
+<script src="main.js?v=13" defer></script>
 </body>
 </html>
